@@ -1,12 +1,13 @@
-
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
 COPY pom.xml .
 COPY src ./src
-RUN mvn -B clean package -DskipTests
-
+RUN mvn -B clean package
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-COPY --from=build /app/target/likith-portfolio-1.0.0.jar app.jar
+COPY --from=build /app/target/likith-portfolio-2.0.0.jar app.jar
+RUN groupadd -r portfolio && useradd -r -g portfolio portfolio
+USER portfolio
+ENV PORT=10000
 EXPOSE 10000
-CMD ["sh", "-c", "java -Dserver.port=${PORT:-10000} -Dserver.address=0.0.0.0 -jar app.jar"]
+ENTRYPOINT ["java", "-jar", "app.jar"]

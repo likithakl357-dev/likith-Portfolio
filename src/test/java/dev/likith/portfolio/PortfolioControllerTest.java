@@ -1,0 +1,17 @@
+package dev.likith.portfolio;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.web.servlet.MockMvc;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+@SpringBootTest @AutoConfigureMockMvc
+class PortfolioControllerTest {
+ @Autowired MockMvc mvc;
+ @Test void health() throws Exception {mvc.perform(get("/api/health")).andExpect(status().isOk()).andExpect(jsonPath("$.version").value("2.0.0"));}
+ @Test void list() throws Exception {mvc.perform(get("/api/projects")).andExpect(status().isOk()).andExpect(jsonPath("$[0].id").value("freshnest"));}
+ @Test void details() throws Exception {mvc.perform(get("/api/projects/fall-detection")).andExpect(status().isOk()).andExpect(jsonPath("$.title").value("AI Fall Detection V2"));}
+ @Test void missing() throws Exception {mvc.perform(get("/api/projects/nonexistent")).andExpect(status().isNotFound());}
+ @Test void homepage() throws Exception {mvc.perform(get("/")).andExpect(status().isOk());}
+}

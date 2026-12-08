@@ -1,95 +1,22 @@
-const projectGrid = document.getElementById('projectGrid');
-const projectSearch = document.getElementById('projectSearch');
-const filterList = document.getElementById('filterList');
-let projects = [];
-let activeFilter = 'All';
+'use strict';
+const $ = (id) => document.getElementById(id);
+const esc = (s='') => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeRepo = (url) => {try {const u=new URL(url);return u.protocol==='https:'&&u.hostname==='github.com'&&u.pathname.startsWith('/likithakl357-dev/')?u.href:'';}catch{return '';}};
+const getTheme=()=>{try{return localStorage.getItem('portfolio-theme')||'light'}catch{return 'light'}};
+function theme(t){const v=t==='dark'?'dark':'light';document.documentElement.dataset.theme=v;if($('theme')){$('theme').textContent=v==='dark'?'☀':'◐';$('theme').setAttribute('aria-label',`Switch to ${v==='dark'?'light':'dark'} theme`);}try{localStorage.setItem('portfolio-theme',v)}catch{}}
+theme(getTheme());$('theme')?.addEventListener('click',()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+if($('year'))$('year').textContent=new Date().getFullYear();
+$('print')?.addEventListener('click',()=>window.print());
+const nav=$('nav');const menu=$('menu');if(nav&&menu){const close=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu');};menu.addEventListener('click',()=>{if(nav.classList.contains('open'))close();else{nav.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Close menu');}});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});if('IntersectionObserver'in window){const sections=[...nav.querySelectorAll('a')].map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);const obs=new IntersectionObserver(entries=>{for(const en of entries){if(en.isIntersecting){nav.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',String(a.hash==='#'+en.target.id)));}}},{rootMargin:'-15% 0px -60% 0px'});sections.forEach(s=>obs.observe(s));}}
+// Optional local photo, then original public repository image, then bundled monogram.
+if($('portrait')){const pic=$('portrait');const candidates=['images/likith-charan.png','https://raw.githubusercontent.com/likithakl357-dev/likith-Portfolio/main/src/main/resources/static/images/likith-charan.png'];const attempt=(i)=>{if(i>=candidates.length)return;const probe=new Image();probe.onload=()=>{pic.src=candidates[i];pic.alt='Professional portrait of A.K. Likith Charan';};probe.onerror=()=>attempt(i+1);probe.src=candidates[i];};attempt(0);}
+const artPaths={commerce:'<rect x="36" y="18" width="230" height="126" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><rect x="48" y="30" width="206" height="100" rx="3" fill="currentColor" opacity=".08"/><path d="M48 44H254M59 61H130M59 70H105" stroke="currentColor" stroke-width="3"/><rect x="59" y="80" width="51" height="38" rx="4" fill="currentColor" opacity=".18"/><rect x="119" y="80" width="51" height="38" rx="4" fill="currentColor" opacity=".28"/><rect x="179" y="80" width="62" height="38" rx="4" fill="currentColor" opacity=".15"/><path d="M20 148H282L267 155H35Z" fill="currentColor"/><rect x="258" y="65" width="45" height="95" rx="8" fill="#f9faf7" stroke="currentColor" stroke-width="3"/><path d="M267 83H294M267 92H287M267 106H294M267 119H294M267 132H287" stroke="currentColor" stroke-width="3" opacity=".6"/>',vision:'<path d="M40 35V15H60M260 15H280V35M280 145V165H260M60 165H40V145" fill="none" stroke="currentColor" stroke-width="3"/><g stroke="currentColor" stroke-width="3" fill="none"><circle cx="160" cy="38" r="15"/><path d="M160 53V97M128 65H192M128 65L100 98M192 65L220 98M160 97L133 144M160 97L188 144"/></g><g fill="currentColor">'+[[128,65],[192,65],[100,98],[220,98],[160,97],[133,144],[188,144]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5"/>`).join('')+'</g>',wafer:'<circle cx="160" cy="90" r="75" fill="none" stroke="currentColor" stroke-width="3"/><clipPath id="waferclip"><circle cx="160" cy="90" r="71"/></clipPath><g clip-path="url(#waferclip)">'+Array.from({length:49},(_,i)=>`<rect x="${78+i%7*24}" y="${9+Math.floor(i/7)*24}" width="21" height="21" fill="currentColor" opacity="${[9,25,33].includes(i)?'.8':'.16'}"/>`).join('')+'</g><rect x="126" y="58" width="49" height="49" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3"/>',analytics:'<path d="M55 25V145H275" fill="none" stroke="currentColor" stroke-width="2"/>'+[50,76,61,109,91].map((h,i)=>`<rect x="${75+i*39}" y="${145-h}" width="25" height="${h}" rx="3" fill="currentColor" opacity="${.25+i*.13}"/>`).join('')+'<path d="M80 75L120 64L160 79L200 33L244 43" fill="none" stroke="currentColor" stroke-width="3"/>',hardware:'<rect x="65" y="30" width="190" height="120" rx="8" fill="currentColor" opacity=".12" stroke="currentColor" stroke-width="2"/><rect x="125" y="62" width="70" height="56" rx="4" fill="currentColor" opacity=".8"/>'+Array.from({length:6},(_,i)=>`<path d="M125 ${67+i*9}H90V${35+i*19}H72M195 ${67+i*9}H230V${35+i*19}H248" fill="none" stroke="currentColor" stroke-width="2"/>`).join(''),signal:'<path d="M30 90H290M160 15V165" stroke="currentColor" opacity=".3"/><path d="M30 90Q45 20 60 90T90 90T120 90T150 90T180 90T210 90T240 90T270 90" stroke="currentColor" fill="none" stroke-width="3"/><path d="M30 90Q65 45 100 90T170 90T240 90T310 90" stroke="currentColor" fill="none" opacity=".5" stroke-width="2"/>',code:'<rect x="45" y="25" width="230" height="130" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M45 46H275M115 73L90 91L115 109M205 73L230 91L205 109M170 68L150 115" stroke="currentColor" fill="none" stroke-width="4"/>'};
+function art(p){const k=Object.hasOwn(artPaths,p.art)?p.art:'code';return `<div class="art ${k}"><svg viewBox="0 0 320 180" aria-hidden="true" focusable="false">${artPaths[k]}</svg><span class="art-caption">Concept illustration</span></div>`;}
+function tags(p){return `<div class="tags">${p.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`;}
+function links(p){const url=safeRepo(p.repo);return `<div class="project-links"><a class="text-link" href="project.html?id=${encodeURIComponent(p.id)}">View case study ↗</a>${url?`<a class="text-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`:''}</div>`;}
+async function getProjects(){for(const url of ['/api/projects','data/projects.json']){try{const r=await fetch(url);if(!r.ok)continue;const data=await r.json();if(Array.isArray(data)&&data.every(p=>p.id&&p.title&&Array.isArray(p.stack)&&Array.isArray(p.features)))return data;}catch{}}throw new Error('Project data unavailable');}
+if($('project-grid')){let projects=[],active='All',limit=6;const render=()=>{const q=$('search').value.toLowerCase().trim();const filtered=projects.filter(p=>(active==='All'||p.category===active)&&[p.title,p.category,p.description,...p.stack].join(' ').toLowerCase().includes(q));const order=$('sort').value;if(order!=='featured')filtered.sort((a,b)=>order==='az'?a.title.localeCompare(b.title):b.title.localeCompare(a.title));$('result-count').textContent=`${Math.min(limit,filtered.length)} of ${filtered.length} projects`;$('project-grid').innerHTML=filtered.length?filtered.slice(0,limit).map(p=>`<article class="project"><span class="tagline">${esc(p.category)} / ${esc(p.label)}</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>${tags(p)}${links(p)}</article>`).join(''):'<p class="empty">No projects match your search. Try a different keyword or category.</p>';$('more').hidden=filtered.length<=limit;};$('search').addEventListener('input',()=>{limit=6;render()});$('sort').addEventListener('change',()=>{limit=6;render()});$('more').addEventListener('click',()=>{limit=Infinity;render()});getProjects().then(data=>{projects=data;$('count').textContent=String(data.length).padStart(2,'0');$('featured').innerHTML=data.filter(p=>p.featured).map(p=>`<article class="feature">${art(p)}<div class="feature-body"><span class="tagline">${esc(p.category)} / ${esc(p.label)}</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>${tags(p)}${links(p)}</div></article>`).join('');const categories=['All',...new Set(data.map(p=>p.category))];$('filters').replaceChildren(...categories.map(c=>{const b=document.createElement('button');b.className='filter';b.type='button';b.textContent=c;b.setAttribute('aria-pressed',String(c===active));b.addEventListener('click',()=>{active=c;limit=6;$('filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();});return b;}));render();}).catch(()=>{$('featured').innerHTML='<p class="empty">Could not load featured projects. Please refresh.</p>';$('project-grid').innerHTML='<p class="empty">Project library is temporarily unavailable.</p>';});}
+if($('case')){const id=new URLSearchParams(location.search).get('id');getProjects().then(data=>{const p=data.find(x=>x.id===id);if(!p){$('case').innerHTML='<div class="case-hero"><h1>Project not found.</h1><a class="text-link" href="index.html#work">Return to projects ↗</a></div>';return;}document.title=`${p.title} — Likith Charan`;const url=safeRepo(p.repo);$('case').innerHTML=`<section class="case-hero"><a class="text-link" href="index.html#work">← Selected work</a><p class="kicker" style="margin-top:25px">${esc(p.category)} / ${esc(p.label)}</p><h1>${esc(p.title)}</h1><p class="hero-description">${esc(p.description)}</p>${tags(p)}<div class="actions" style="margin-top:20px">${url?`<a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source repository ↗</a>`:'<span class="muted">Source link not published in this portfolio.</span>'}<a class="btn outline" href="index.html#contact">Discuss project ↗</a></div><div class="case-art">${art(p)}</div></section><div class="case-grid"><article class="panel"><p class="kicker">01 / PROBLEM</p><h3>Why this project?</h3><p>${esc(p.problem)}</p></article><article class="panel"><p class="kicker">02 / APPROACH</p><h3>How it works</h3><p>${esc(p.approach)}</p></article><article class="panel"><p class="kicker">03 / CONTRIBUTION</p><h3>My role</h3><p>${esc(p.contribution)}</p></article><article class="panel"><p class="kicker">04 / FEATURES</p><h3>Core scope</h3><ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></article></div><div class="case-footer"><a class="btn outline" href="index.html#work">← Back to project library</a></div>`;}).catch(()=>{$('case').innerHTML='<div class="case-hero"><h1>Unable to load this project.</h1><a class="text-link" href="index.html#work">Return to projects ↗</a></div>';});}
+$('contact-form')?.addEventListener('submit',e=>{e.preventDefault();const subject=`Portfolio enquiry from ${$('name').value.trim()}`;const body=`Name: ${$('name').value.trim()}\nEmail: ${$('email').value.trim()}\n\n${$('message').value.trim()}`;$('contact-status').textContent='Your email draft is opening. Send it from your email app; nothing has been submitted to this website.';location.href=`mailto:likithakl357@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;});
 
-const glyphs = {
-  'Machine Learning': '✳',
-  'Embedded Systems': '⌁',
-  'Communication Systems': '⌁',
-  'Signal Processing': '∿',
-  'Digital & Analog Electronics': '◫',
-  'PCB Design': '▦',
-  'Java': '☕'
-};
-
-function escapeHTML(value = '') {
-  return String(value).replace(/[&<>"']/g, char => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  })[char]);
-}
-
-function renderProjects() {
-  const query = projectSearch.value.trim().toLowerCase();
-  const filtered = projects.filter(project => {
-    const matchesCategory = activeFilter === 'All' || project.category === activeFilter;
-    const searchable = `${project.title} ${project.category} ${project.stack} ${project.description}`.toLowerCase();
-    return matchesCategory && searchable.includes(query);
-  });
-
-  if (!filtered.length) {
-    projectGrid.innerHTML = '<div class="empty-state">No projects match that search. Try another keyword or category.</div>';
-    return;
-  }
-
-  projectGrid.innerHTML = filtered.map(project => `
-    <article class="project-card">
-      <div class="project-top">
-        <span class="project-category">${escapeHTML(project.category)}</span>
-        <span class="project-glyph" aria-hidden="true">${glyphs[project.category] || '◇'}</span>
-      </div>
-      <h3>${escapeHTML(project.title)}</h3>
-      <p>${escapeHTML(project.description)}</p>
-      <div class="project-stack">${escapeHTML(project.stack)}</div>
-      <a class="project-link" href="${escapeHTML(project.url)}" target="_blank" rel="noopener noreferrer">
-        View repository <span>↗</span>
-      </a>
-    </article>
-  `).join('');
-}
-
-async function loadProjects() {
-  try {
-    const response = await fetch('/api/projects');
-    if (!response.ok) throw new Error('Project API unavailable');
-    projects = await response.json();
-    renderProjects();
-  } catch (error) {
-    projectGrid.innerHTML = '<div class="empty-state">Projects could not load. Start the Spring Boot application and refresh this page.</div>';
-    console.error(error);
-  }
-}
-
-projectSearch.addEventListener('input', renderProjects);
-filterList.addEventListener('click', event => {
-  const button = event.target.closest('button[data-filter]');
-  if (!button) return;
-  activeFilter = button.dataset.filter;
-  filterList.querySelectorAll('.filter').forEach(item => item.classList.toggle('active', item === button));
-  renderProjects();
-});
-
-const menuToggle = document.getElementById('menuToggle');
-const nav = document.getElementById('nav');
-menuToggle.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(open));
-});
-nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open');
-  menuToggle.setAttribute('aria-expanded', 'false');
-}));
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
-
-document.getElementById('year').textContent = new Date().getFullYear();
-loadProjects();
+$('github-refresh')?.addEventListener('click',async()=>{const b=$('github-refresh'),info=$('github-info');b.disabled=true;info.textContent='Loading public GitHub statistics…';try{const r=await fetch('https://api.github.com/users/likithakl357-dev',{signal:AbortSignal.timeout(6000),headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error('Unavailable');const d=await r.json();if(!Number.isInteger(d.public_repos)||!Number.isInteger(d.followers))throw new Error('Invalid response');info.textContent=`${d.public_repos} public repositories · ${d.followers} followers (live GitHub response)`;}catch{info.textContent='Live statistics are unavailable. Visit GitHub directly to see the public profile.';}finally{b.disabled=false;}});

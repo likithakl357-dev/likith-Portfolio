@@ -1,0 +1,437 @@
+[
+  {
+    "id": "freshnest",
+    "title": "FreshNest",
+    "category": "Full Stack",
+    "label": "Commerce platform",
+    "stack": [
+      "React",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "Expo"
+    ],
+    "description": "An e-commerce website and Android app bringing customer, seller, admin and delivery workflows into one platform.",
+    "problem": "Fragmented shopping and order operations make it hard to coordinate small sellers and customers.",
+    "approach": "Built a multi-role commerce platform with product discovery, cart, ordering, authentication and order operations.",
+    "contribution": "Designed and developed the application across web, API and mobile layers.",
+    "features": [
+      "Customer storefront",
+      "Seller and admin workflows",
+      "Order and delivery tracking",
+      "Payment integration"
+    ],
+    "repo": null,
+    "featured": true,
+    "art": "commerce"
+  },
+  {
+    "id": "fall-detection",
+    "title": "AI Fall Detection V2",
+    "category": "AI / ML",
+    "label": "Computer vision",
+    "stack": [
+      "Python",
+      "Pose estimation",
+      "Computer vision"
+    ],
+    "description": "A video-based prototype for recognising falls and differentiating everyday activities.",
+    "problem": "Falls may be confused with sitting or lying down when only single-frame features are used.",
+    "approach": "Combined pose features, body geometry and temporal state transitions to classify movement.",
+    "contribution": "Developed the complete project, including feature logic and iterative testing.",
+    "features": [
+      "Pose keypoints",
+      "Temporal state machine",
+      "Multi-video processing",
+      "Activity classification"
+    ],
+    "repo": "https://github.com/likithakl357-dev/AI-Fall-Detection-System",
+    "featured": true,
+    "art": "vision"
+  },
+  {
+    "id": "wafer-defect",
+    "title": "Wafer Defect Detection",
+    "category": "AI / ML",
+    "label": "Industrial AI",
+    "stack": [
+      "Python",
+      "YOLOv8",
+      "Ultralytics"
+    ],
+    "description": "A computer vision experiment for identifying defects in semiconductor wafer images.",
+    "problem": "Visual defects require consistent inspection and annotation.",
+    "approach": "Used a YOLOv8 workflow for dataset preparation, training and detection.",
+    "contribution": "Configured the training and inference workflow for a CPU-constrained environment.",
+    "features": [
+      "Object detection",
+      "Training workflow",
+      "Defect visualisation"
+    ],
+    "repo": "https://github.com/likithakl357-dev/Wafer-Defect-Detection-YOLOv8",
+    "featured": true,
+    "art": "wafer"
+  },
+  {
+    "id": "diagnostics",
+    "title": "Early Medical Diagnostics Engine",
+    "category": "AI / ML",
+    "label": "Health technology",
+    "stack": [
+      "Python",
+      "Pandas",
+      "Scikit-learn"
+    ],
+    "description": "Educational prototype exploring risk assessment for diabetes, heart and kidney disease. Not a clinical diagnostic tool.",
+    "problem": "Health and lifestyle variables can be explored for risk patterns.",
+    "approach": "Built a machine-learning risk assessment prototype for chronic diseases.",
+    "contribution": "Worked on data-driven risk assessment and project presentation.",
+    "features": [
+      "Risk estimation",
+      "Data preprocessing",
+      "Educational use"
+    ],
+    "repo": "https://github.com/likithakl357-dev/EARLY-MEDICAL-DIAGNOSTICS-ENGINE-FOR-CHRONIC-DISEASES",
+    "featured": false,
+    "art": "analytics"
+  },
+  {
+    "id": "commerceos",
+    "title": "CommerceOS",
+    "category": "UI / UX",
+    "label": "SaaS design",
+    "stack": [
+      "Figma",
+      "UI design",
+      "Prototyping"
+    ],
+    "description": "A premium SaaS landing-page design concept.",
+    "problem": "Commerce tools need clear and trustworthy product presentation.",
+    "approach": "Designed a light, editorial interface with a structured landing-page flow.",
+    "contribution": "Created the interface concept and prototype.",
+    "features": [
+      "Responsive design concept",
+      "Visual hierarchy",
+      "Reusable patterns"
+    ],
+    "repo": null,
+    "featured": false,
+    "art": "commerce"
+  },
+  {
+    "id": "careerconnect",
+    "title": "CareerConnect",
+    "category": "Full Stack",
+    "label": "Career platform",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL"
+    ],
+    "description": "A full-stack career platform project developed as part of backend internship work.",
+    "problem": "Career workflows need organised information and a consistent interface.",
+    "approach": "Developed a web frontend and backend project structure.",
+    "contribution": "Worked on application setup, database and frontend build.",
+    "features": [
+      "Web interface",
+      "PostgreSQL setup",
+      "API architecture"
+    ],
+    "repo": null,
+    "featured": false,
+    "art": "analytics"
+  },
+  {
+    "id": "eventsphere",
+    "title": "EventSphere",
+    "category": "Full Stack",
+    "label": "Event platform",
+    "stack": [
+      "Node.js",
+      "PostgreSQL"
+    ],
+    "description": "Backend internship project exploring event-oriented application workflows.",
+    "problem": "Event information and workflows need structured storage.",
+    "approach": "Established a backend project and database foundation.",
+    "contribution": "Worked on local database and development setup.",
+    "features": [
+      "Database foundation",
+      "Backend workflow"
+    ],
+    "repo": null,
+    "featured": false,
+    "art": "commerce"
+  },
+  {
+    "id": "resume-screening",
+    "title": "Resume Screening System",
+    "category": "AI / ML",
+    "label": "Natural language processing",
+    "stack": [
+      "Python",
+      "Machine learning",
+      "Jupyter"
+    ],
+    "description": "An educational machine-learning project for resume screening.",
+    "problem": "Manual resume review can be time consuming.",
+    "approach": "Explored data processing and classification in a notebook workflow.",
+    "contribution": "Implemented and ran the notebook workflow.",
+    "features": [
+      "Data preparation",
+      "Classification",
+      "Notebook workflow"
+    ],
+    "repo": null,
+    "featured": false,
+    "art": "analytics"
+  },
+  {
+    "id": "revenue-dashboard",
+    "title": "Business Performance & Revenue Analytics",
+    "category": "Data Analytics",
+    "label": "Analytics dashboard",
+    "stack": [
+      "Data analysis",
+      "Visualisation"
+    ],
+    "description": "A project exploring business performance and revenue through analytics.",
+    "problem": "Business metrics need readable summaries.",
+    "approach": "Organised metrics into an analytics dashboard.",
+    "contribution": "Developed the dashboard project.",
+    "features": [
+      "Revenue insights",
+      "Data visualisation"
+    ],
+    "repo": "https://github.com/likithakl357-dev/Business-Performance-Revenue-Analytics-Dashboard",
+    "featured": false,
+    "art": "analytics"
+  },
+  {
+    "id": "vessel-glove",
+    "title": "Hybrid Vessel-Mapping Surgical Glove",
+    "category": "Embedded Systems",
+    "label": "Research prototype",
+    "stack": [
+      "ESP32",
+      "PPG",
+      "Ultrasound",
+      "IMU"
+    ],
+    "description": "Research concept combining multiple sensors for vessel proximity and depth estimation. Not a validated medical device.",
+    "problem": "Explores whether multisensor feedback can assist vessel localisation.",
+    "approach": "Proposed a three-finger sensor and haptic feedback architecture.",
+    "contribution": "Worked on prototype concept, engineering design and documentation.",
+    "features": [
+      "Sensor fusion concept",
+      "Haptic feedback",
+      "Wearable design"
+    ],
+    "repo": null,
+    "featured": false,
+    "art": "hardware"
+  },
+  {
+    "id": "propagation",
+    "title": "Transmission Line Propagation Delay",
+    "category": "Communication",
+    "label": "Electronics prototype",
+    "stack": [
+      "ESP8266",
+      "OLED",
+      "Coaxial cable",
+      "XOR"
+    ],
+    "description": "An ESP8266-based educational prototype for transmission-line delay and signal parameter analysis.",
+    "problem": "Transmission-line delay is difficult to observe with basic microcontroller timing.",
+    "approach": "Explored theoretical calculation and display of delay parameters; simulated readings are not direct nanosecond measurements.",
+    "contribution": "Developed the prototype and display workflow.",
+    "features": [
+      "OLED display",
+      "Coaxial line",
+      "Theoretical calculations"
+    ],
+    "repo": null,
+    "featured": false,
+    "art": "hardware"
+  },
+  {
+    "id": "antenna",
+    "title": "Smart Antenna Positioning & Alignment",
+    "category": "Embedded Systems",
+    "label": "IoT prototype",
+    "stack": [
+      "ESP32",
+      "Servo",
+      "LDR",
+      "DHT11",
+      "Blynk"
+    ],
+    "description": "IoT prototype for antenna positioning with environmental sensing and cloud monitoring.",
+    "problem": "Antenna position and environment can affect communication performance.",
+    "approach": "Explored servo-based alignment and connected monitoring.",
+    "contribution": "Developed the academic prototype.",
+    "features": [
+      "Servo control",
+      "Environmental sensing",
+      "Cloud monitoring"
+    ],
+    "repo": "https://github.com/likithakl357-dev/SMART-ANTENNA-POSITIONING-ALIGNMENT-SYSTEM-WITH-CLOUD-MONITORING",
+    "featured": false,
+    "art": "hardware"
+  },
+  {
+    "id": "fm-spectrum",
+    "title": "Adaptive FM Spectrum Monitoring",
+    "category": "Communication",
+    "label": "Signal processing",
+    "stack": [
+      "MATLAB",
+      "FM",
+      "Spectrum analysis"
+    ],
+    "description": "Signal analysis project exploring FM characteristics and frequency spectra.",
+    "problem": "Frequency-domain visualisation helps explain radio signals.",
+    "approach": "Explored FM signals and spectrum analysis.",
+    "contribution": "Worked on the academic signal analysis project.",
+    "features": [
+      "Signal visualisation",
+      "Frequency analysis"
+    ],
+    "repo": "https://github.com/likithakl357-dev/Design-and-Development-of-an-Adaptive-FM-Spectrum-Monitoring-and-Signal-Analysis-System",
+    "featured": false,
+    "art": "signal"
+  },
+  {
+    "id": "carrier",
+    "title": "5G Carrier Aggregation",
+    "category": "Communication",
+    "label": "Wireless systems",
+    "stack": [
+      "5G",
+      "Carrier aggregation",
+      "Signal processing"
+    ],
+    "description": "A study of combining frequency carriers to increase available bandwidth and throughput.",
+    "problem": "Wireless networks need efficient use of available spectrum.",
+    "approach": "Explored hardware-based carrier aggregation concepts.",
+    "contribution": "Worked on the engineering study.",
+    "features": [
+      "Carrier aggregation",
+      "Wireless throughput"
+    ],
+    "repo": "https://github.com/likithakl357-dev/Accelerating-5G-Throughput-with-Hardware-Based-Carrier-Aggregation",
+    "featured": false,
+    "art": "signal"
+  },
+  {
+    "id": "fan",
+    "title": "Smart Fan Control",
+    "category": "Embedded Systems",
+    "label": "Automation",
+    "stack": [
+      "Microcontroller",
+      "Temperature",
+      "Humidity"
+    ],
+    "description": "Automated fan control based on environmental sensor readings.",
+    "problem": "Manual fan control does not adapt automatically to environmental changes.",
+    "approach": "Explored sensor-based control logic.",
+    "contribution": "Developed the academic control project.",
+    "features": [
+      "Environmental sensing",
+      "Automation"
+    ],
+    "repo": "https://github.com/likithakl357-dev/SMART-FAN-CONTROL-SYSTEM-USING-TEMPERATURE-AND-HUMIDITIY-MONITORING-SYSETEM",
+    "featured": false,
+    "art": "hardware"
+  },
+  {
+    "id": "street-light",
+    "title": "Automatic Street Light Controller",
+    "category": "Electronics",
+    "label": "Circuit design",
+    "stack": [
+      "IC 741",
+      "CD4060",
+      "Circuit design"
+    ],
+    "description": "Automatic lighting concept using comparator and timer-based circuitry.",
+    "problem": "Lighting control can be automated using circuit logic.",
+    "approach": "Explored comparator and timing functions.",
+    "contribution": "Worked on the electronics project.",
+    "features": [
+      "Comparator",
+      "Timer logic"
+    ],
+    "repo": "https://github.com/likithakl357-dev/Automatic-Street-light-controller-using-IC741-and-CD4060",
+    "featured": false,
+    "art": "hardware"
+  },
+  {
+    "id": "audio",
+    "title": "Audio Playback Module",
+    "category": "Electronics",
+    "label": "PCB design",
+    "stack": [
+      "ISD1820",
+      "PCB layout",
+      "Audio"
+    ],
+    "description": "PCB-based recorded audio playback module for alerts and assistive applications.",
+    "problem": "Simple devices may require recorded audio alerts.",
+    "approach": "Explored ISD1820-based audio playback circuitry.",
+    "contribution": "Worked on the PCB design project.",
+    "features": [
+      "Audio playback",
+      "PCB design"
+    ],
+    "repo": "https://github.com/likithakl357-dev/Audio-Playback-Module-Using-ISD1820-for-Assistive-and-Alert-Systems-",
+    "featured": false,
+    "art": "hardware"
+  },
+  {
+    "id": "gas",
+    "title": "Arduino Gas Hazard Detection",
+    "category": "Embedded Systems",
+    "label": "Sensor systems",
+    "stack": [
+      "Arduino",
+      "Gas sensor",
+      "Alert logic"
+    ],
+    "description": "An educational gas monitoring prototype with sensor-triggered alerts. Not a certified safety device.",
+    "problem": "Gas monitoring can demonstrate sensor-driven alerts.",
+    "approach": "Explored Arduino sensor readings and alert logic.",
+    "contribution": "Developed the academic prototype.",
+    "features": [
+      "Sensor interfacing",
+      "Alert logic"
+    ],
+    "repo": "https://github.com/likithakl357-dev/Arduino-Integrated-Gas-Hazard-Detection-and-Response-Network-",
+    "featured": false,
+    "art": "hardware"
+  },
+  {
+    "id": "java",
+    "title": "Oracle Java SE 21 Study",
+    "category": "Programming",
+    "label": "Learning repository",
+    "stack": [
+      "Java 21",
+      "OOP"
+    ],
+    "description": "Learning repository for Java study and certification preparation; not a certification claim.",
+    "problem": "Java fundamentals require consistent study and practice.",
+    "approach": "Organised study materials and programming exercises.",
+    "contribution": "Practised Java programming concepts.",
+    "features": [
+      "Object-oriented programming",
+      "Study notes"
+    ],
+    "repo": "https://github.com/likithakl357-dev/ORACLE-Java-SE-21",
+    "featured": false,
+    "art": "code"
+  }
+]
